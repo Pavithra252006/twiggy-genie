@@ -1,0 +1,27 @@
+# Run by hand: GitHub > Actions > Evals > Run workflow, then enter the live URL.
+# No API key is needed here; the deployed server holds it.
+name: Evals
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Live app URL, e.g. https://twiggy-genie.onrender.com
+        required: true
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install httpx==0.29.0
+      - run: python evals/run_evals.py --base-url "$BASE_URL"
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+      - run: cat evals/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals/
