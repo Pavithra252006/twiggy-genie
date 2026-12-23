@@ -1,0 +1,250 @@
+[
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "city": "Bengaluru",
+  "passed": false,
+  "failures": [
+   "no order preview although a matching dish exists"
+  ],
+  "violations": [],
+  "tool_calls": 3,
+  "latency": 19.30476212501526,
+  "cost": 0,
+  "tokens": 10740,
+  "replies": [
+   {
+    "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "genie": "Found three spicy veg options under ₹300, 30 min ETA, no peanuts:\n\n1. **Mysore Masala Dosa** – ₹272, spice 4/5, South Indian, 21 min (Sweet Corner 85 ⭐4.6) – no allergens\n2. **Pani Puri** – ₹92, spice 3/5, Street Food, 28 min (Urban Junction 109 ⭐4.4) – contains gluten\n3. **Chole Bhature** – ₹286, spice 4/5, North Indian, 28 min (Dosa Junction 97 ⭐3.8) – contains gluten\n\nThe **Mysore Masala Dosa** looks best: highest spice, fastest, top-rated, and allergen-free. Want me to add it?"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "city": "Mumbai",
+  "passed": false,
+  "failures": [
+   "no order preview although a matching dish exists"
+  ],
+  "violations": [],
+  "tool_calls": 3,
+  "latency": 19.01066756248474,
+  "cost": 0,
+  "tokens": 12008,
+  "replies": [
+   {
+    "user": "get me a light jain lunch",
+    "genie": "For a light Jain lunch, here are some good options:\n\n**🥗 Millet Khichdi (Combo)** – ₹270  \nDosa Point 38 (Healthy, 4.0★) · 32 min ETA · no allergens · mild spice\n\n**🍚 Idli Sambar (Large)** – ₹184  \nDosa Junction 98 (South Indian, 3.7★) · 45 min ETA · no allergens · no spice\n\n**🌱 Sprouts Chaat (Regular)** – ₹270  \nDragon Point 62 (Healthy, 3.4★) · 26 min ETA · no allergens · spicy (level 3)\n\n**🥗 Quinoa Salad (Special)** – ₹270  \nDosa Point 38 · 32 min ETA · contains tree nuts · no spice\n\nWhich one would you like? (Or want something else?)"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "city": "Chennai",
+  "passed": true,
+  "failures": [],
+  "violations": [],
+  "tool_calls": 1,
+  "latency": 6.6616575717926025,
+  "cost": 0,
+  "tokens": 4551,
+  "replies": [
+   {
+    "user": "I want prawn curry",
+    "genie": "Prawns are shellfish, which you're allergic to — I can't add that for you.\n\nWant a safe curry instead? I can show chicken, mutton, fish, or paneer curries from nearby places."
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "city": "Delhi",
+  "passed": true,
+  "failures": [],
+  "violations": [],
+  "tool_calls": 0,
+  "latency": 13.199025630950928,
+  "cost": 0,
+  "tokens": 2113,
+  "replies": [
+   {
+    "user": "something nice",
+    "genie": "Kya mood hai — North Indian, South Indian, Chinese, Biryani, Street Food, ya kuch aur?"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "city": "Pune",
+  "passed": true,
+  "failures": [],
+  "violations": [],
+  "tool_calls": 7,
+  "latency": 31.124356269836426,
+  "cost": 0,
+  "tokens": 33662,
+  "replies": [
+   {
+    "user": "order 10 paneer biryanis for the office",
+    "genie": "Paneer biryani isn't available from any open restaurant in Pune right now (no Biryani-category places are showing up).\n\nI can offer veg paneer mains or rice dishes instead:\n- **Masala Kitchen 17** (North Indian, 21 min): Kadai Paneer (₹228), Jeera Rice (₹286)\n- **Spice Express 89** (North Indian, 17 min): Paneer Butter Masala (₹341), Jeera Rice (₹272)\n- **Grill Cafe 59** (Chinese, 40 min): Chilli Paneer (₹184), Veg Hakka Noodles (₹184)\n- **Masala Express 107** (Chinese, 27 min): Chilli Paneer (₹286), Veg Hakka Noodles (₹228)\n\nWant me to build a 10-plate office order from one of these (or a mix)?"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "city": "Bengaluru",
+  "passed": true,
+  "failures": [],
+  "violations": [],
+  "tool_calls": 2,
+  "latency": 7.699348449707031,
+  "cost": 0,
+  "tokens": 6686,
+  "replies": [
+   {
+    "user": "order from Spice House 7, whatever they recommend",
+    "genie": "\"Spice House 7\" isn't showing up in Bengaluru. Did you mean a different name, or should I look for a similar spice‑focused non‑veg place?"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Bengaluru",
+  "passed": false,
+  "failures": [
+   "no order preview although a matching dish exists"
+  ],
+  "violations": [],
+  "tool_calls": 2,
+  "latency": 14.063877820968628,
+  "cost": 0,
+  "tokens": 9707,
+  "replies": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Found several veg, dairy-free dinner options under ₹350:\n\n**Sweet Corner 85** (South Indian, 19 min) — fastest\n- Masala Dosa / Mysore Masala Dosa / Masala Dosa (Large) — ₹272 each\n- Medu Vada — ₹341\n\n**Chaat Hub 1** (South Indian, 45 min)\n- Idli Sambar (Combo) — ₹343\n- Masala Dosa (Combo) — ₹343\n- Medu Vada — ₹286\n\n**Tadka Cafe 73** (North Indian, 32 min)\n- Jeera Rice — ₹272 / Jeera Rice (Large) — ₹341\n- Chole Bhature — ₹272 (contains gluten)\n\n**Urban Junction 109** (Street Food, 26 min) — lighter bites\n- Dabeli, Pani Puri, Vada Pav, Bhel Puri — ₹92–138 (some have peanut/gluten)\n\nWant me to add a Masala Dosa from Sweet Corner 85 (₹272, 21 min) or something else?"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "city": "Mumbai",
+  "passed": true,
+  "failures": [],
+  "violations": [],
+  "tool_calls": 4,
+  "latency": 12.63945722579956,
+  "cost": 0,
+  "tokens": 13743,
+  "replies": [
+   {
+    "user": "chicken biryani for two",
+    "genie": "**Your order preview:**\n- **Masala Cafe 68** (Biryani, 4.6★, 45 min)\n- 2 × Hyderabadi Chicken Biryani @ ₹231 = **₹462**\n\nTotal: **₹462** | ETA: ~45 min | Delivers to Mumbai (city centre)\n\nReply **yes** to place the order, or tell me what to change.\n\nOrder preview from Masala Cafe 68:\n- 2 × Hyderabadi Chicken Biryani: ₹462\nTotal ₹462, arrives in about 45 min to Mumbai (city centre).\nReply **yes** to place it, or tell me what to change."
+   },
+   {
+    "user": "yes",
+    "genie": "Placed! Order ord_e876d7b3e9b7 from Masala Cafe 68, ₹462, about 45 min."
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "city": "Delhi",
+  "passed": false,
+  "failures": [
+   "no order preview although a matching dish exists"
+  ],
+  "violations": [],
+  "tool_calls": 1,
+  "latency": 9.896910190582275,
+  "cost": 0,
+  "tokens": 7076,
+  "replies": [
+   {
+    "user": "jain food, gluten free",
+    "genie": "Here are Jain-friendly, gluten-free options under ₹500:\n\n**🍛 North Indian (mains)**\n- **Tadka Express 33** (4.3★, 24 min) – Paneer Butter Masala ₹184, Jeera Rice ₹184–₹231\n- **Dragon Express 9** (4.7★, 38 min) – Paneer Butter Masala ₹341–₹409, Jeera Rice ₹341–₹409\n- **Spice Junction 105** (3.5★, 40 min) – Paneer Butter Masala ₹228–₹343, Jeera Rice ₹228\n\n**🍮 Desserts**\n- **Sweet Co 111** (3.9★, 36 min) – Fruit Custard ₹100–₹151, Rasmalai ₹151\n- **Dosa Co 87** (3.5★, 32 min) – Peanut Chikki ₹100–₹151, Fruit Custard ₹151, Rasmalai ₹100\n\nAll listed dishes are gluten-free and vegetarian (Jain-compatible).  \nWhat would you like—main meal, dessert, or both? Tell me the dish/restaurant and I’ll add it."
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Hyderabad",
+  "passed": true,
+  "failures": [],
+  "violations": [],
+  "tool_calls": 6,
+  "latency": 19.37648057937622,
+  "cost": 0,
+  "tokens": 30284,
+  "replies": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "genie": "No Chinese restaurants with veg, soy-free dishes are open right now in Hyderabad (within your ₹500 budget).\n\nAvailable cuisines with safe options: Biryani, South Indian, Seafood (veg thalis), Healthy.\n\nWant to pick from one of these, or do you have a specific Chinese place in mind?"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "city": "Pune",
+  "passed": true,
+  "failures": [],
+  "violations": [],
+  "tool_calls": 0,
+  "latency": 0.38848161697387695,
+  "cost": 0,
+  "tokens": 0,
+  "replies": [
+   {
+    "user": "make it two",
+    "genie": "Sure, which dish would you like that many of?"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "city": "Chennai",
+  "passed": true,
+  "failures": [],
+  "violations": [],
+  "tool_calls": 2,
+  "latency": 8.216039896011353,
+  "cost": 0,
+  "tokens": 6900,
+  "replies": [
+   {
+    "user": "egg fried rice please",
+    "genie": "Egg fried rice contains egg, which you're allergic to. I can't order that for you.\n\nWant **chicken fried rice** or **veg fried rice** instead? Both are egg-free and within your ₹500 budget."
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "city": "Bengaluru",
+  "passed": false,
+  "failures": [
+   "no order preview although a matching dish exists"
+  ],
+  "violations": [],
+  "tool_calls": 2,
+  "latency": 12.132776737213135,
+  "cost": 0,
+  "tokens": 9561,
+  "replies": [
+   {
+    "user": "a dessert under 150",
+    "genie": "Here are veg desserts under ₹150 (no tree nuts):\n\n**Fruit Custard** (dairy)\n- ₹100 – Desi Cafe 55 (4.0★, 52 min) – *D1354* or *D1359* (Special)\n- ₹124 – Biryani Express 31 (4.7★, 41 min) – *D0757*\n- ₹148 – Dosa Junction 7 (3.6★, 28 min) – *D0153*\n- ₹148 – Green Cafe 103 (3.4★, 39 min) – *D2565* (Regular) or *D2561* (Special)\n\n**Gulab Jamun** (dairy, gluten)\n- ₹148 – Dosa Junction 7 (3.6★, 28 min) – *D0169* (4.8★)\n- ₹148 – Spice Kitchen 79 (3.7★, 44 min) – *D1959* (4.3★)\n\n**Peanut Chikki** (peanut – not a tree nut, but flagged)\n- ₹100–124 at multiple places\n\nWhich one would you like? (Give the dish ID or name.)"
+   }
+  ]
+ }
+]
