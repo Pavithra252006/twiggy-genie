@@ -61,3 +61,15 @@ def test_typed_allergy_overrides_llm(new_token):
 def test_make_it_two_with_empty_cart_asks(new_token):
     events = say(new_token(), "make it two")
     assert events[-1]["reply"].endswith("?") and events[-1]["tool_calls"] == 0
+
+
+def test_provider_limit_is_reported(new_token):
+    class Limited(Exception):
+        status_code = 429
+
+    async def llm(messages, tools):
+        raise Limited("Error code: 429")
+        yield
+
+    events = say(new_token(), "masala dosa", llm)
+    assert "usage limit" in events[-1]["reply"] and "429" in events[-1]["error"]

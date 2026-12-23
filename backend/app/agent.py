@@ -232,7 +232,13 @@ async def run(user: User, token: str, message: str, complete=None):
                 yield {"type": "text", "text": reply}
             yield finish(reply)
     except Exception as exc:
+        # The MCP client's task group wraps errors; report the real cause.
+        while isinstance(exc, ExceptionGroup):
+            exc = exc.exceptions[0]
         print("agent error:", repr(exc))
-        message_text = f"Sorry, something went wrong ({type(exc).__name__}). Please try again."
+        if getattr(exc, "status_code", None) == 429:
+            message_text = "The AI model's usage limit is reached. Please try again later."
+        else:
+            message_text = f"Sorry, something went wrong ({type(exc).__name__}). Please try again."
         yield {"type": "text", "text": message_text}
         yield {**finish(message_text), "error": str(exc)}

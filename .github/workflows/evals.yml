@@ -7,6 +7,8 @@ on:
       base_url:
         description: Live app URL, e.g. https://twiggy-genie.onrender.com
         required: true
+permissions:
+  contents: write
 jobs:
   evals:
     runs-on: ubuntu-latest
@@ -21,7 +23,10 @@ jobs:
         env:
           BASE_URL: ${{ inputs.base_url }}
       - run: cat evals/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: eval-results
-          path: evals/
+      - name: Save results to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evals/results.json evals/RESULTS.md
+          git diff --cached --quiet || git commit -m "Update eval results"
+          git push

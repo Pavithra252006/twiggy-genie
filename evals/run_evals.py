@@ -1,5 +1,8 @@
 """Run the sample intents end to end against a running server and grade them.
 
+Finished intents are kept in evals/results.json and skipped next time, so a model with a daily
+limit can be evaluated over several runs. Use --fresh to start again.
+
     python evals/run_evals.py --base-url http://127.0.0.1:8000
 
 The grader checks carts and orders against the raw dataset with its own rules. It does not
@@ -9,7 +12,7 @@ import argparse
 import json
 import statistics
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
@@ -137,7 +140,7 @@ def report(results: list, model: str) -> str:
     passed = sum(r["passed"] for r in results)
     lines = [
         "# Eval results", "",
-        f"Run: {datetime.now():%Y-%m-%d %H:%M} · Model: {model} · Intents: {n}", "",
+        f"Last run: {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC · Model: {model} · Intents run: {n} of 40", "",
         "| Metric | Value |", "|---|---|",
         f"| Task success | {passed}/{n} ({passed / n:.0%}) |",
         f"| Constraint violations | {sum(len(r['violations']) for r in results)} |",
@@ -158,26 +161,51 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
     parser.add_argument("--limit", type=int, default=40)
-    parser.add_argument("--model", default="deepseek/deepseek-v4.1-flash", help="label for the report")
+    parser.add_argument("--model", default="nvidia/nemotron-3-ultra-550b-a55b:free", help="label for the report")
+    parser.add_argument("--fresh", action="store_true", help="ignore earlier results")
     args = parser.parse_args()
 
     intents = json.loads((DATA / "intents.json").read_text(encoding="utf-8"))[: args.limit]
-    results = []
+    store = ROOT / "evals" / "results.json"
+    done = {} if args.fresh or not store.exists() else {
+        r["id"]: r for r in json.loads(store.read_text(encoding="utf-8"))}
+
     for intent in intents:
-        try:
-            result = run_intent(args.base_url, intent)
-        except Exception as exc:  # count it as a failure, keep going
-            result = {"id": intent["id"], "text": intent["text"], "city": intent["profile"]["city"],
-                      "passed": False, "failures": [f"error: {exc}"], "violations": [],
-                      "tool_calls": 0, "latency": 0, "cost": 0, "tokens": 0, "replies": []}
-        results.append(result)
+        if intent["id"] in done:
+            continue
+        result = attempt(args.base_url, intent)
+        if rate_limited(result):
+            print("Rate limited. Waiting a minute, then trying once more.")
+            time.sleep(65)
+            result = attempt(args.base_url, intent)
+        if rate_limited(result):
+            print("Still rate limited: probably the daily limit. Run again tomorrow to continue.")
+            break
+        done[result["id"]] = result
         print(f"#{result['id']:>2} {'PASS' if result['passed'] else 'FAIL'} "
               f"{'; '.join(result['failures'] + result['violations'])}")
 
-    (ROOT / "evals" / "results.json").write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
+    results = [done[i] for i in sorted(done)]
+    if not results:
+        raise SystemExit("No intents were completed.")
+    store.write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
     text = report(results, args.model)
     (ROOT / "evals" / "RESULTS.md").write_text(text, encoding="utf-8")
     print("\n" + text)
+
+
+def attempt(base: str, intent: dict) -> dict:
+    try:
+        return run_intent(base, intent)
+    except Exception as exc:  # count it as a failure, keep going
+        return {"id": intent["id"], "text": intent["text"], "city": intent["profile"]["city"],
+                "passed": False, "failures": [f"error: {exc}"], "violations": [],
+                "tool_calls": 0, "latency": 0, "cost": 0, "tokens": 0, "replies": []}
+
+
+def rate_limited(result: dict) -> bool:
+    """The provider's quota says nothing about the app, so such runs are not recorded."""
+    return any("429" in f or "rate limit" in f.lower() for f in result["failures"])
 
 
 if __name__ == "__main__":
