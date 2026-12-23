@@ -3,6 +3,7 @@ services:
     name: twiggy-genie
     runtime: docker
     plan: free
+    region: singapore
     healthCheckPath: /health
     envVars:
       - key: OPENROUTER_API_KEY
